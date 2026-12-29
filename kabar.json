@@ -3,7 +3,19 @@
   "pesan": "",
   "terbaru": null,
   "minimal": null,
-  "cari": {"luas": true, "batas": 3},
+  "cari": {
+    "luas": true,
+    "batas": 3
+  },
   "threads": "",
-  "kabar": []
+  "kabar": [
+    {
+      "id": "m261229130348",
+      "judul": "Tips: tambah kanal",
+      "isi": "Buka Atur kanal, pilih Tambah kanal, lalu ketik namanya. Kalau belum ketemu, kirim tautan kanalnya lewat HP.",
+      "jenis": "info",
+      "tgl": "2026-12-29",
+      "sampai": "2027-01-31"
+    }
+  ]
 }
