@@ -1,0 +1,16 @@
+name: Periksa berkas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  periksa:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 alat/periksa.py
+      - run: python3 alat/uji.py

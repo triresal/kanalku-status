@@ -1,18 +1,55 @@
 # Status KanalKu
 
-File `status.txt` dibaca oleh aplikasi KanalKu setiap beberapa menit.
+Berkas di sini dibaca oleh aplikasi [KanalKu](https://github.com/triresal/kanalku-app) saat dibuka dan setiap 5 menit. **Jangan hapus atau ganti nama berkas dan repositori ini.**
 
-Aplikasi berjalan normal:
+| Berkas | Dibaca oleh | Isi |
+| --- | --- | --- |
+| `status.txt` | Versi 1.0 | Aktif atau berhenti |
+| `kabar.json` | Versi 1.1 ke atas | Aktif atau berhenti, pesan, dan versi terbaru |
 
-```
-aktif
-```
+Jumlah perangkat aktif ada di [LAPORAN.md](LAPORAN.md). Daftar kanal untuk pencarian ada di [kanalku-app](https://github.com/triresal/kanalku-app/actions/workflows/daftar-kanal.yml).
 
-Menghentikan aplikasi di semua perangkat. Baris kedua adalah pesan yang tampil di layar, boleh dikosongkan:
+## Mengirim pesan ke versi 1.1
+
+Buka tab **Actions → Kirim pesan → Run workflow**, isi formulirnya, lalu jalankan. Pesan sampai dalam 5-10 menit.
+
+- **Info:** titik kuning di tombol Orang tua, lalu dibaca di **Orang tua → Pesan**.
+- **Penting:** sama seperti Info, dan langsung terbuka setelah PIN dimasukkan.
+- **Hapus pesan:** tulis judul pesan yang ingin dihapus.
+- **Darurat:** semua perangkat versi 1.1 berhenti dan menampilkan isi pesannya. Pilih **Aktifkan lagi** untuk menjalankannya kembali.
+
+## Menghentikan versi 1.0
+
+Ganti isi `status.txt`. Baris kedua adalah pesan yang tampil di layar, boleh dikosongkan:
 
 ```
 berhenti
 KanalKu sedang istirahat dulu. Sampai jumpa lagi, ya!
 ```
 
-Jangan hapus atau ganti nama file dan repositori ini.
+Untuk menjalankannya lagi, isi dengan `aktif`.
+
+## Memberi tahu versi baru
+
+Isi `terbaru` di `kabar.json` setelah rilisnya terbit. `kode` adalah VERSI_KODE, `sha256` ada di catatan rilis, dan `persen` membatasi berapa bagian perangkat yang ditawari dulu.
+
+```json
+"terbaru": {
+  "kode": 32,
+  "nama": "1.2",
+  "apk": "https://github.com/triresal/kanalku-app/releases/download/v1.2/KanalKu-1.2.apk",
+  "sha256": "64 huruf dari catatan rilis",
+  "persen": 100,
+  "isi": ["Yang baru, paling banyak 3 baris"]
+}
+```
+
+Bila versi lama harus diperbarui, isi juga `minimal`. Sebelum tanggalnya, aplikasi hanya mengingatkan. Sesudahnya, layar **KanalKu perlu diperbarui** muncul, tetapi tidak pernah memotong video yang sedang diputar.
+
+```json
+"minimal": {"kode": 32, "mulai": "2027-03-01"}
+```
+
+Setelah mengubah berkas, lihat tab **Actions**: tanda centang hijau berarti isinya benar. Bila merah, segera perbaiki, karena berkas yang rusak membuat aplikasi berhenti setelah 24 jam.
+
+Rilis bernama **Penghitung** berisi berkas untuk menghitung perangkat aktif. Setiap versi baru butuh dua berkas di sana, misalnya `hadir-1.2.txt` dan `pasang-1.2.txt`.

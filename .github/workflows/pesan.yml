@@ -1,0 +1,52 @@
+name: Kirim pesan
+
+run-name: "${{ inputs.jenis }}: ${{ inputs.judul }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      jenis:
+        description: Jenis pesan
+        type: choice
+        options:
+          - Info
+          - Penting
+          - Hapus pesan
+          - 'Darurat: hentikan aplikasi'
+          - Aktifkan lagi
+        default: Info
+      judul:
+        description: Judul, paling panjang 40 huruf
+        type: string
+      isi:
+        description: Isi, paling panjang 160 huruf
+        type: string
+      sampai:
+        description: Berlaku sampai, contoh 2027-01-31. Kosong berarti 14 hari
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  pesan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tulis pesan
+        env:
+          JENIS: ${{ inputs.jenis }}
+          JUDUL: ${{ inputs.judul }}
+          ISI: ${{ inputs.isi }}
+          SAMPAI: ${{ inputs.sampai }}
+        run: python3 alat/pesan.py && python3 alat/periksa.py
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Pesan KanalKu"
+          git pull --rebase
+          git push
