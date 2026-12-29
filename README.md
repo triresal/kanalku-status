@@ -50,6 +50,6 @@ Bila versi lama harus diperbarui, isi juga `minimal`. Sebelum tanggalnya, aplika
 "minimal": {"kode": 32, "mulai": "2027-03-01"}
 ```
 
-Setelah mengubah berkas, lihat tab **Actions**: tanda centang hijau berarti isinya benar. Bila merah, segera perbaiki, karena berkas yang rusak membuat aplikasi berhenti setelah 24 jam.
+Setelah mengubah berkas, lihat tab **Actions**: tanda centang hijau berarti isinya benar. Bila merah, segera perbaiki, karena berkas yang rusak membuat aplikasi berhenti setelah 3 hari (versi 1.0 setelah 24 jam).
 
 Rilis bernama **Penghitung** berisi berkas untuk menghitung perangkat aktif. Setiap versi baru butuh dua berkas di sana, misalnya `hadir-1.2.txt` dan `pasang-1.2.txt`.
