@@ -10,6 +10,14 @@
   "threads": "",
   "kabar": [
     {
+      "id": "m261229130417",
+      "judul": "Selamat datang di KanalKu 1.1",
+      "isi": "Alhamdulillah, versi baru sudah terpasang. Sekarang ada timer untuk anak, kecepatan video, dan jam tidur yang bisa diatur sendiri.",
+      "jenis": "penting",
+      "tgl": "2026-12-29",
+      "sampai": "2027-01-31"
+    },
+    {
       "id": "m261229130401",
       "judul": "Tips: blokir video",
       "isi": "Ada video yang kurang cocok? Tahan videonya sekitar satu detik. Video itu langsung hilang, dan bisa dikembalikan lewat Atur video.",
