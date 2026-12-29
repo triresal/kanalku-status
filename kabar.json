@@ -10,6 +10,14 @@
   "threads": "",
   "kabar": [
     {
+      "id": "m261229130401",
+      "judul": "Tips: blokir video",
+      "isi": "Ada video yang kurang cocok? Tahan videonya sekitar satu detik. Video itu langsung hilang, dan bisa dikembalikan lewat Atur video.",
+      "jenis": "info",
+      "tgl": "2026-12-29",
+      "sampai": "2027-01-31"
+    },
+    {
       "id": "m261229130348",
       "judul": "Tips: tambah kanal",
       "isi": "Buka Atur kanal, pilih Tambah kanal, lalu ketik namanya. Kalau belum ketemu, kirim tautan kanalnya lewat HP.",
