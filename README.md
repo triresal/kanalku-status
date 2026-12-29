@@ -31,7 +31,7 @@ Untuk menjalankannya lagi, isi dengan `aktif`.
 
 ## Memberi tahu versi baru
 
-Isi `terbaru` di `kabar.json` setelah rilisnya terbit. `kode` adalah VERSI_KODE, `sha256` ada di catatan rilis, dan `persen` membatasi berapa bagian perangkat yang ditawari dulu.
+Isi `terbaru` di `kabar.json` setelah rilisnya terbit. `kode` adalah VERSI_KODE, `sha256` ada di catatan rilis, dan `persen` membatasi berapa bagian perangkat yang ditawari dulu. Orang tua yang membuka menu **Update** langsung ditawari berapa pun persennya, kecuali `0` yang menghentikan penawaran.
 
 ```json
 "terbaru": {
