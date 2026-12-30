@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 
 WIB = timezone(timedelta(hours=7))
 # Pengambilan saat uji coba, sebelum 1.1 terbit.
-AWAL = {'hadir-1.1.txt': 5, 'pasang-1.1.txt': 3}
+AWAL = {'hadir-1.1.txt': 11, 'pasang-1.1.txt': 10}
 BERKAS = 'catatan/harian.csv'
 KOLOM = ['tanggal', 'aktif', 'baru', 'hadir_total', 'pasang_total', 'unduhan']
 HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']
