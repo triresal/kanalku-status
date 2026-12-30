@@ -25,4 +25,4 @@ def tolak(v):
 ok(tolak(dict(kanal='5')) and tolak(dict(kanal='banyak')) and tolak(dict(jam='9999')), 'batas di luar pagar ditolak')
 b = []
 for i, h in enumerate((10, 25, 25, 60)): b = catat.tambah(b, '2026-12-%d' % (20 + i), h, 8 + i, 600)
-ok(catat.jumlah({k: v + 7 for k, v in catat.AWAL.items()}, 'hadir-') == 7 and catat.jumlah({'hadir-1.1.txt': 1}, 'hadir-') == 0, 'hitungan uji coba dikurangi')
+b = catat.tambah(b, '2026-12-23', 61, 12, 601); ok([x['aktif'] for x in b] == [10, 15, 0, 36] and len(b) == 4, 'angka harian, dijalankan ulang tidak dobel'); ok(catat.jumlah({'hadir-1.1.txt': catat.AWAL['hadir-1.1.txt'] + 4, 'hadir-1.2.txt': 4, 'pasang-1.1.txt': 3}, 'hadir-') == 8, 'hitungan uji coba dikurangi'); t = catat.laporan(b, K); ok('**36**' in t and 'Rata-rata 7 hari | 15' in t and 'Rabu, 23 Des 2026 | 36' in t, 'laporan'); print(t)
