@@ -7,6 +7,11 @@
     "luas": true,
     "batas": 3
   },
+  "jatah": {
+    "kanal": 60,
+    "lain": 60,
+    "jam": 24
+  },
   "threads": "https://www.threads.com/@triresal",
   "kabar": [
     {

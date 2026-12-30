@@ -2,7 +2,7 @@
 import copy, json, os, sys
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
-import catat, periksa, pesan
+import batas, catat, periksa, pesan
 D = json.load(open('kabar.json', encoding='utf-8')); D.update(status='aktif', pesan='', kabar=[]); K = datetime(2026, 12, 30, 9, 0, 0, tzinfo=timezone(timedelta(hours=7)))
 def ok(c, m):
     print('ok' if c else 'GAGAL', m)
@@ -18,6 +18,11 @@ for i in range(10): o = pesan.tulis(o, 'Info', 'Judul %d' % i, 'isi', '2027-01-0
 ok(len(o['kabar']) == 8 and o['kabar'][0]['judul'] == 'Judul 9', 'paling banyak 8, terbaru di depan'); o = pesan.tulis(o, 'Hapus pesan', 'Judul 9', '', '', K); ok(len(o['kabar']) == 7, 'hapus satu')
 ok(len(pesan.tulis(o, 'Info', 'Baru', 'isi', '', K + timedelta(days=5))['kabar']) == 7, 'yang lewat tanggal dibersihkan')
 ok(periksa.kabar(dict(D, terbaru=dict(kode=32, apk='https://contoh.com/a.apk', sha256='a' * 64))) and periksa.kabar(dict(D, minimal=dict(kode=32, mulai='2027-01-01'))) and not periksa.kabar(dict(D, terbaru=dict(kode=32, apk='https://github.com/triresal/kanalku-app/releases/download/v1.2/KanalKu-1.2.apk', sha256='a' * 64), minimal=dict(kode=32, mulai='2027-01-01'))), 'info versi diperiksa')
+j = batas.tulis(D, dict(kanal='90', lain='', jam='48'))['jatah']; ok(j['kanal'] == 90 and j['jam'] == 48 and 'lain' not in dict(j) or j.get('lain') == (D.get('jatah') or {}).get('lain'), 'batas diubah, yang kosong tetap')
+def tolak(v):
+    try: batas.tulis(D, v); return False
+    except ValueError: return True
+ok(tolak(dict(kanal='5')) and tolak(dict(kanal='banyak')) and tolak(dict(jam='9999')), 'batas di luar pagar ditolak')
 b = []
 for i, h in enumerate((10, 25, 25, 60)): b = catat.tambah(b, '2026-12-%d' % (20 + i), h, 8 + i, 600)
 b = catat.tambah(b, '2026-12-23', 61, 12, 601); ok([x['aktif'] for x in b] == [10, 15, 0, 36] and len(b) == 4, 'angka harian, dijalankan ulang tidak dobel'); ok(catat.jumlah({'hadir-1.1.txt': 9, 'hadir-1.2.txt': 4, 'pasang-1.1.txt': 3}, 'hadir-') == 8, 'hitungan uji coba dikurangi'); t = catat.laporan(b, K); ok('**36**' in t and 'Rata-rata 7 hari | 15' in t and 'Rabu, 23 Des 2026 | 36' in t, 'laporan'); print(t)

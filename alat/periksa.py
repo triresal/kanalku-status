@@ -4,6 +4,9 @@ from datetime import date
 
 APK = re.compile(r'https://github\.com/triresal/kanalku-app/releases/download/v[\w.]{1,12}/KanalKu-[\w.]{1,12}\.apk')
 
+# Batas harian per perangkat: terendah dan tertinggi. Sama dengan Status.java.
+BATAS = {'kanal': (10, 300), 'lain': (10, 300), 'jam': (6, 168)}
+
 
 def tanggal(t):
     try: return bool(date.fromisoformat(t))
@@ -27,6 +30,8 @@ def kabar(o):
         if not tanggal(m.get('mulai')): s.append('minimal.mulai harus tanggal')
     c = o.get('cari') or {}
     if not isinstance(c.get('luas', True), bool) or not 0 <= c.get('batas', 3) <= 20: s.append('cari tidak dikenal')
+    for k, v in (o.get('jatah') or {}).items():
+        if k not in BATAS or type(v) is not int or not BATAS[k][0] <= v <= BATAS[k][1]: s.append('jatah.%s harus %s' % (k, '%d sampai %d' % BATAS[k] if k in BATAS else 'kanal, lain, atau jam'))
     if o.get('threads') and not re.fullmatch(r'https://www\.threads\.(com|net)/@[\w.]{1,16}', o['threads']): s.append('threads bukan alamat akun')
     ids = []
     for x in o.get('kabar', []):

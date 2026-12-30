@@ -18,6 +18,16 @@ Buka tab **Actions → Kirim pesan → Run workflow**, isi formulirnya, lalu jal
 - **Hapus pesan:** tulis judul pesan yang ingin dihapus.
 - **Darurat:** semua perangkat versi 1.1 berhenti dan menampilkan isi pesannya. Pilih **Aktifkan lagi** untuk menjalankannya kembali.
 
+## Mengatur batas harian versi 1.1
+
+Buka **Actions → Atur batas → Run workflow**. Isi yang ingin diubah saja, sisanya dikosongkan. Batas baru sampai dalam 5-10 menit, tanpa update aplikasi.
+
+| Isian | Bawaan | Arti |
+| --- | --- | --- |
+| kanal | 60 | Kanal yang bisa dibuka satu perangkat dalam sehari |
+| lain | 60 | Permintaan untuk video lama dan pencarian |
+| jam | 24 | Berapa jam daftar video disimpan. Makin lama makin hemat, tetapi video baru lebih lambat muncul |
+
 ## Menghentikan versi 1.0
 
 Ganti isi `status.txt`. Baris kedua adalah pesan yang tampil di layar, boleh dikosongkan:

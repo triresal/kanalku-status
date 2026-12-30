@@ -1,0 +1,40 @@
+name: Atur batas
+
+# Mengubah batas harian per perangkat tanpa update aplikasi. Yang dikosongkan tidak berubah.
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: Kanal yang bisa dibuka sehari, 10 sampai 300. Biasanya 60
+        type: string
+      lain:
+        description: Permintaan lain sehari (video lama, pencarian), 10 sampai 300. Biasanya 60
+        type: string
+      jam:
+        description: Berapa jam daftar video disimpan, 6 sampai 168. Biasanya 24
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  batas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tulis batas
+        env:
+          KANAL: ${{ inputs.kanal }}
+          LAIN: ${{ inputs.lain }}
+          JAM: ${{ inputs.jam }}
+        run: python3 alat/batas.py && python3 alat/periksa.py
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Batas harian KanalKu"
+          git pull --rebase
+          git push
