@@ -1,0 +1,58 @@
+name: Tawarkan versi baru
+
+run-name: "Versi ${{ inputs.versi }} ke ${{ inputs.persen }}%"
+
+# Dipakai setelah rilisnya terbit. Alamat, kode, dan sidik APK dibaca sendiri dari rilis itu.
+on:
+  workflow_dispatch:
+    inputs:
+      versi:
+        description: Nomor versi, contoh 1.2. Kosongkan kalau hanya mengubah persen
+        type: string
+      persen:
+        description: Berapa persen perangkat yang ditawari, 0 sampai 100. 0 menghentikan penawaran
+        type: string
+        default: '10'
+        required: true
+      isi:
+        description: Yang baru, paling banyak 3 baris dipisah tanda |. Tiap baris paling panjang 48 huruf
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  versi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tulis versi
+        id: tulis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSI: ${{ inputs.versi }}
+          PERSEN: ${{ inputs.persen }}
+          ISI: ${{ inputs.isi }}
+        run: python3 alat/versi.py && python3 alat/periksa.py
+      - name: Siapkan penghitung perangkat untuk versi itu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAMA: ${{ steps.tulis.outputs.nama }}
+        run: |
+          ADA=$(gh release view hitung --json assets --jq '.assets[].name')
+          for j in hadir pasang; do
+            f="$j-$NAMA.txt"
+            grep -qxF "$f" <<< "$ADA" && continue
+            echo "KanalKu $NAMA" > "/tmp/$f"
+            gh release upload hitung "/tmp/$f"
+          done
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Versi yang ditawarkan"
+          git pull --rebase
+          git push

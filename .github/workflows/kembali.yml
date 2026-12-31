@@ -1,0 +1,27 @@
+name: Kembalikan pengaturan
+
+# Membatalkan perubahan terakhir di kabar.json: pesan, batas, versi yang ditawarkan, atau darurat. Dijalankan dua kali berarti kembali lagi.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  kembali:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 alat/kembali.py && python3 alat/periksa.py
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Pengaturan dikembalikan"
+          git pull --rebase
+          git push

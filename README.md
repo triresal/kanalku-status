@@ -40,7 +40,15 @@ KanalKu sedang istirahat dulu. Sampai jumpa lagi, ya!
 
 Untuk menjalankannya lagi, isi dengan `aktif`.
 
+## Membatalkan perubahan terakhir
+
+Buka **Actions → Kembalikan pengaturan → Run workflow**. Isi `kabar.json` kembali ke sebelum perubahan terakhir: pesan, batas, versi yang ditawarkan, atau darurat. Dijalankan dua kali berarti kembali lagi.
+
 ## Memberi tahu versi baru
+
+Setelah rilisnya terbit, buka **Actions → Tawarkan versi baru → Run workflow**. Isi nomor versi dan persennya. Alamat, kode, dan sidik APK dibaca sendiri dari rilis itu, dan berkas penghitungnya ikut dibuat. Untuk menaikkan persen, kosongkan nomor versinya.
+
+Isinya di `kabar.json`:
 
 Isi `terbaru` di `kabar.json` setelah rilisnya terbit. `kode` adalah VERSI_KODE, `sha256` ada di catatan rilis, dan `persen` membatasi berapa bagian perangkat yang ditawari dulu. Orang tua yang membuka menu **Update** langsung ditawari berapa pun persennya, kecuali `0` yang menghentikan penawaran.
 

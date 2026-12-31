@@ -2,7 +2,7 @@
 import copy, json, os, sys
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
-import batas, catat, periksa, pesan
+import batas, catat, kembali, periksa, pesan, versi
 D = json.load(open('kabar.json', encoding='utf-8')); D.update(status='aktif', pesan='', kabar=[]); K = datetime(2026, 12, 30, 9, 0, 0, tzinfo=timezone(timedelta(hours=7)))
 def ok(c, m):
     print('ok' if c else 'GAGAL', m)
@@ -28,3 +28,12 @@ ok(batas.tulis(D, dict(luas='0'))['cari']['batas'] == 0 and tolak(dict(luas='21'
 b = []
 for i, h in enumerate((10, 25, 25, 60)): b = catat.tambah(b, '2026-12-%d' % (20 + i), h, 8 + i, 600)
 b = catat.tambah(b, '2026-12-23', 61, 12, 601); ok([x['aktif'] for x in b] == [10, 15, 0, 36] and len(b) == 4, 'angka harian, dijalankan ulang tidak dobel'); ok(catat.jumlah({'hadir-1.1.txt': catat.AWAL['hadir-1.1.txt'] + 4, 'hadir-1.2.txt': 4, 'pasang-1.1.txt': 3}, 'hadir-') == 8, 'hitungan uji coba dikurangi'); t = catat.laporan(b, K); ok('**36**' in t and 'Rata-rata 7 hari | 15' in t and 'Rabu, 23 Des 2026 | 36' in t, 'laporan'); print(t)
+R = lambda n: (32, 'https://github.com/triresal/kanalku-app/releases/download/v%s/KanalKu-%s.apk' % (n, n), 'a' * 64)
+V = versi.tulis(dict(D, terbaru=None), 'v1.2', '10', 'Karakter baru | 110 kanal pilihan', R); t = V['terbaru']
+ok(t['kode'] == 32 and t['nama'] == '1.2' and t['persen'] == 10 and t['isi'] == ['Karakter baru', '110 kanal pilihan'], 'versi baru ditawarkan')
+t = versi.tulis(V, '', '100%', '', R)['terbaru']; ok(t['persen'] == 100 and t['kode'] == 32 and len(t['isi']) == 2, 'persen diubah sendiri')
+def tolakv(*a):
+    try: versi.tulis(*a, R); return False
+    except ValueError: return True
+ok(tolakv(dict(D, terbaru=None), '', '10', '') and tolakv(V, '1.2', '101', '') and tolakv(V, '1.2', '', '') and tolakv(V, 'abc', '10', '') and tolakv(V, '1.2', '10', 'a|b|c|d') and tolakv(V, '1.2', '10', 'x' * 49) and tolakv(dict(V, terbaru=dict(V['terbaru'], kode=40)), '1.2', '10', ''), 'isian versi yang salah ditolak')
+ok(kembali.beda(D, dict(D, status='berhenti', pesan='x')) == ['pesan', 'status'], 'perbedaan pengaturan')
