@@ -13,6 +13,9 @@ on:
       jam:
         description: Berapa jam daftar video disimpan, 6 sampai 168. Biasanya 24
         type: string
+      luas:
+        description: Cari lebih luas per perangkat sehari, 0 sampai 20. Biasanya 3, dan 0 mematikannya
+        type: string
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
           KANAL: ${{ inputs.kanal }}
           LAIN: ${{ inputs.lain }}
           JAM: ${{ inputs.jam }}
+          LUAS: ${{ inputs.luas }}
         run: python3 alat/batas.py && python3 alat/periksa.py
       - name: Simpan
         run: |

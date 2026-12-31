@@ -23,6 +23,8 @@ def tolak(v):
     try: batas.tulis(D, v); return False
     except ValueError: return True
 ok(tolak(dict(kanal='5')) and tolak(dict(kanal='banyak')) and tolak(dict(jam='9999')), 'batas di luar pagar ditolak')
+j = batas.tulis(D, dict(luas='5')); ok(j['cari']['batas'] == 5 and j.get('jatah', {}) == (D.get('jatah') or {}) and batas.tulis(D, dict(jam='48')).get('cari') == D.get('cari'), 'jatah pencarian diubah sendiri')
+ok(batas.tulis(D, dict(luas='0'))['cari']['batas'] == 0 and tolak(dict(luas='21')) and tolak(dict(luas='-1')), 'jatah pencarian 0 sampai 20')
 b = []
 for i, h in enumerate((10, 25, 25, 60)): b = catat.tambah(b, '2026-12-%d' % (20 + i), h, 8 + i, 600)
 b = catat.tambah(b, '2026-12-23', 61, 12, 601); ok([x['aktif'] for x in b] == [10, 15, 0, 36] and len(b) == 4, 'angka harian, dijalankan ulang tidak dobel'); ok(catat.jumlah({'hadir-1.1.txt': catat.AWAL['hadir-1.1.txt'] + 4, 'hadir-1.2.txt': 4, 'pasang-1.1.txt': 3}, 'hadir-') == 8, 'hitungan uji coba dikurangi'); t = catat.laporan(b, K); ok('**36**' in t and 'Rata-rata 7 hari | 15' in t and 'Rabu, 23 Des 2026 | 36' in t, 'laporan'); print(t)

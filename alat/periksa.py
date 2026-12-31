@@ -29,7 +29,7 @@ def kabar(o):
         if not t or not isinstance(m.get('kode'), int) or m['kode'] > t.get('kode', 0): s.append('minimal.kode tidak boleh lebih baru dari terbaru.kode')
         if not tanggal(m.get('mulai')): s.append('minimal.mulai harus tanggal')
     c = o.get('cari') or {}
-    if not isinstance(c.get('luas', True), bool) or not 0 <= c.get('batas', 3) <= 20: s.append('cari tidak dikenal')
+    if not isinstance(c.get('luas', True), bool) or not 0 <= c.get('batas', 3) <= 20: s.append('Cari lebih luas harus 0 sampai 20')
     for k, v in (o.get('jatah') or {}).items():
         if k not in BATAS or type(v) is not int or not BATAS[k][0] <= v <= BATAS[k][1]: s.append('jatah.%s harus %s' % (k, '%d sampai %d' % BATAS[k] if k in BATAS else 'kanal, lain, atau jam'))
     if o.get('threads') and not re.fullmatch(r'https://www\.threads\.(com|net)/@[\w.]{1,16}', o['threads']): s.append('threads bukan alamat akun')

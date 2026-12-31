@@ -27,6 +27,7 @@ Buka **Actions → Atur batas → Run workflow**. Isi yang ingin diubah saja, si
 | kanal | 60 | Kanal yang bisa dibuka satu perangkat dalam sehari |
 | lain | 60 | Permintaan untuk video lama dan pencarian |
 | jam | 24 | Berapa jam daftar video disimpan. Makin lama makin hemat, tetapi video baru lebih lambat muncul |
+| luas | 3 | Berapa kali Cari lebih luas boleh dipakai satu perangkat sehari, 0 sampai 20. YouTube memberi 100 kali sehari untuk semua pengguna |
 
 ## Menghentikan versi 1.0
 
