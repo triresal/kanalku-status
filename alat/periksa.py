@@ -7,6 +7,10 @@ APK = re.compile(r'https://github\.com/triresal/kanalku-app/releases/download/v[
 # Batas harian per perangkat: terendah dan tertinggi. Sama dengan Status.java.
 BATAS = {'kanal': (10, 300), 'lain': (10, 300), 'jam': (6, 168)}
 
+# Bagian yang bisa dimatikan sendiri-sendiri mulai versi 1.2.
+FITUR = {'hp': 'Kontrol dari HP', 'anim': 'Animasi', 'pilihan': 'Kanal pilihan'}
+UC = re.compile(r'UC[\w-]{22}')
+
 
 def tanggal(t):
     try: return bool(date.fromisoformat(t))
@@ -32,6 +36,17 @@ def kabar(o):
     if not isinstance(c.get('luas', True), bool) or not 0 <= c.get('batas', 3) <= 20: s.append('Cari lebih luas harus 0 sampai 20')
     for k, v in (o.get('jatah') or {}).items():
         if k not in BATAS or type(v) is not int or not BATAS[k][0] <= v <= BATAS[k][1]: s.append('jatah.%s harus %s' % (k, '%d sampai %d' % BATAS[k] if k in BATAS else 'kanal, lain, atau jam'))
+    b = o.get('blokir') or {}
+    if set(b) - {'kanal', 'video'} or not all(isinstance(x, str) and UC.fullmatch(x) for x in b.get('kanal', [])) or not all(isinstance(x, str) and re.fullmatch(r'[\w-]{11}', x) for x in b.get('video', [])): s.append('blokir tidak dikenal')
+    if len(b.get('kanal', [])) > 100 or len(b.get('video', [])) > 500: s.append('blokir paling banyak 100 kanal dan 500 video')
+    if any(k not in FITUR or not isinstance(v, bool) for k, v in (o.get('fitur') or {}).items()): s.append('fitur tidak dikenal')
+    p = o.get('pilihan') or []
+    if len(p) > 6: s.append('kanal pilihan paling banyak 6')
+    for x in p:
+        if not UC.fullmatch(x.get('id') or '') or not 1 <= len((x.get('nama') or '').strip()) <= 40: s.append('kanal pilihan butuh id dan nama 1 sampai 40 huruf')
+        if x.get('sampai') and not tanggal(x['sampai']): s.append('tanggal kanal pilihan tidak dikenal')
+        if x.get('list') and not re.fullmatch(r'PL[\w-]{10,60}', x['list']): s.append('playlist kanal pilihan tidak dikenal')
+    if len(json.dumps(o, ensure_ascii=False, indent=2)) > 30000: s.append('kabar.json terlalu panjang')
     if o.get('threads') and not re.fullmatch(r'https://www\.threads\.(com|net)/@[\w.]{1,16}', o['threads']): s.append('threads bukan alamat akun')
     ids = []
     for x in o.get('kabar', []):

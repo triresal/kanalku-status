@@ -1,0 +1,64 @@
+name: Kanal pilihan
+
+# Kanal di baris teratas halaman utama versi 1.2, paling banyak 6. Hanya untuk kanal tanpa bayaran.
+on:
+  workflow_dispatch:
+    inputs:
+      aksi:
+        description: Yang ingin dilakukan
+        type: choice
+        options:
+          - Pasang atau ubah
+          - Hapus
+        default: Pasang atau ubah
+      isi:
+        description: Nama kanal di KanalKu, atau nama @
+        type: string
+        required: true
+      nama:
+        description: Nama yang tampil. Kosong berarti sama seperti di daftar
+        type: string
+      urutan:
+        description: Urutan dari kiri, 1 sampai 6
+        type: string
+      sampai:
+        description: Tampil sampai, contoh 2027-02-28. Kosong berarti terus tampil
+        type: string
+      playlist:
+        description: Tautan playlist, kalau hanya sebagian videonya yang ditampilkan
+        type: string
+      aman:
+        description: Sudah saya tonton dan aman untuk anak
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  pilihan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tulis
+        env:
+          ALAT: pilihan
+          KUNCI_API: ${{ secrets.KUNCI_API }}
+          AKSI: ${{ inputs.aksi }}
+          ISI: ${{ inputs.isi }}
+          NAMA: ${{ inputs.nama }}
+          URUTAN: ${{ inputs.urutan }}
+          SAMPAI: ${{ inputs.sampai }}
+          PLAYLIST: ${{ inputs.playlist }}
+          AMAN: ${{ inputs.aman }}
+        run: python3 alat/jauh.py && python3 alat/periksa.py
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Kanal pilihan"
+          git pull --rebase
+          git push

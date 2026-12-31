@@ -1,0 +1,43 @@
+name: Blokir darurat
+
+# Kanal atau video hilang di semua perangkat versi 1.2 dalam 5-10 menit. Pilihan orang tua tetap tersimpan.
+on:
+  workflow_dispatch:
+    inputs:
+      aksi:
+        description: Yang ingin dilakukan
+        type: choice
+        options:
+          - Blokir
+          - Buka lagi
+        default: Blokir
+      isi:
+        description: Nama kanal di KanalKu, nama @, atau tautan video. Beberapa sekaligus dipisah koma
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: berkas
+
+jobs:
+  blokir:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tulis
+        env:
+          ALAT: blokir
+          KUNCI_API: ${{ secrets.KUNCI_API }}
+          AKSI: ${{ inputs.aksi }}
+          ISI: ${{ inputs.isi }}
+        run: python3 alat/jauh.py && python3 alat/periksa.py
+      - name: Simpan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kabar.json
+          git diff --cached --quiet || git commit -m "Blokir darurat"
+          git pull --rebase
+          git push

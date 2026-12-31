@@ -2,7 +2,7 @@
 import copy, json, os, sys
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
-import batas, catat, kembali, periksa, pesan, versi
+import batas, catat, jauh, kembali, periksa, pesan, versi
 D = json.load(open('kabar.json', encoding='utf-8')); D.update(status='aktif', pesan='', kabar=[]); K = datetime(2026, 12, 30, 9, 0, 0, tzinfo=timezone(timedelta(hours=7)))
 def ok(c, m):
     print('ok' if c else 'GAGAL', m)
@@ -37,3 +37,15 @@ def tolakv(*a):
     except ValueError: return True
 ok(tolakv(dict(D, terbaru=None), '', '10', '') and tolakv(V, '1.2', '101', '') and tolakv(V, '1.2', '', '') and tolakv(V, 'abc', '10', '') and tolakv(V, '1.2', '10', 'a|b|c|d') and tolakv(V, '1.2', '10', 'x' * 49) and tolakv(dict(V, terbaru=dict(V['terbaru'], kode=40)), '1.2', '10', ''), 'isian versi yang salah ditolak')
 ok(kembali.beda(D, dict(D, status='berhenti', pesan='x')) == ['pesan', 'status'], 'perbedaan pengaturan')
+
+DB = [['UC' + c * 22, n, '', 0, 1] for c, n in (('a', 'Bing'), ('b', 'Gogo Dino'))]; API = lambda t: ('UC' + 'z' * 22, 'Lain') if t == '@lain' else None
+def jj(o, **e): return jauh.jalankan(e, o, K, lambda: DB, API)[0]
+def tolakj(o, **e):
+    try: jj(o, **e); return False
+    except ValueError: return True
+o = jj(D, ALAT='blokir', AKSI='Blokir', ISI='bing, @lain, https://youtu.be/abcdefghijk?si=x, https://www.youtube.com/watch?v=ABCDEFGHIJK&t=3'); ok(o['blokir'] == {'kanal': ['UC' + 'a' * 22, 'UC' + 'z' * 22], 'video': ['abcdefghijk', 'ABCDEFGHIJK']}, 'blokir kanal dan video')
+o = jj(o, ALAT='blokir', AKSI='Buka lagi', ISI='Bing, https://youtu.be/abcdefghijk'); ok(o['blokir'] == {'kanal': ['UC' + 'z' * 22], 'video': ['ABCDEFGHIJK']} and tolakj(o, ALAT='blokir', AKSI='Buka lagi', ISI='Bing') and tolakj(o, ALAT='blokir', AKSI='Blokir', ISI='') and tolakj(o, ALAT='blokir', AKSI='Blokir', ISI='tidak ada'), 'blokir dibuka lagi, isian salah ditolak')
+P = dict(ALAT='pilihan', AKSI='Pasang atau ubah', AMAN='true'); o = jj(jj(D, ISI='Bing', SAMPAI='2027-02-28', **P), ISI='@lain', URUTAN='1', NAMA='Kanal Lain', PLAYLIST='https://www.youtube.com/playlist?list=PLabcdefghij123', **P); ok([x['nama'] for x in o['pilihan']] == ['Kanal Lain', 'Bing'] and o['pilihan'][0]['list'] == 'PLabcdefghij123' and o['pilihan'][1]['sampai'] == '2027-02-28', 'kanal pilihan dipasang berurutan')
+o2 = jj(o, ISI='Bing', URUTAN='1', **P); ok([x['nama'] for x in o2['pilihan']] == ['Bing', 'Kanal Lain'] and o2['pilihan'][0]['sampai'] == '2027-02-28' and len(jj(o2, ISI='Bing', **dict(P, AKSI='Hapus'))['pilihan']) == 1, 'diubah tanpa dobel, lalu dihapus')
+ok(tolakj(D, ISI='Bing', **dict(P, AMAN='false')) and tolakj(D, ISI='Bing', SAMPAI='2026-12-01', **P) and tolakj(D, ISI='Bing', URUTAN='7', **P) and tolakj(dict(D, pilihan=[dict(id='UC%022d' % i, nama='K') for i in range(6)]), ISI='Bing', **P), 'kanal pilihan: belum ditonton, tanggal lewat, dan lebih dari 6 ditolak')
+o = jj(D, ALAT='sakelar', BAGIAN='Kontrol dari HP', KEADAAN='Mati'); ok(o['fitur'] == {'hp': False} and jj(o, ALAT='sakelar', BAGIAN='Kontrol dari HP', KEADAAN='Hidup')['fitur'] == {} and tolakj(D, ALAT='sakelar', BAGIAN='Lain', KEADAAN='Mati'), 'sakelar per bagian')
